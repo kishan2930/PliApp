@@ -26,29 +26,31 @@ const EventsScreen = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetchEvents();
-  }, []);
+    const fetchEvents = async () => {
+      if (!token) return;
 
-  const fetchEvents = async () => {
-    try {
-      const response = await apiClient.post<EventsResponse>(
-        '/events-listing',
-        {},
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
+      try {
+        const response = await apiClient.post<EventsResponse>(
+          '/events-listing',
+          {},
+          {
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
           },
-        },
-      );
-      if (response.data.success) {
-        setEvents(response.data.data.events);
+        );
+        if (response.data.success) {
+          setEvents(response.data.data.events);
+        }
+      } catch (error) {
+        console.log('Error fetching events:', error);
+      } finally {
+        setLoading(false);
       }
-    } catch (error) {
-      console.log('Error fetching events:', error);
-    } finally {
-      setLoading(false);
-    }
-  };
+    };
+
+    fetchEvents();
+  }, [token]);
 
   const handleToggleFavorite = (item: Event) => {
     dispatch(toggleFavorite(item));
@@ -69,7 +71,7 @@ const EventsScreen = () => {
     return (
       <View style={styles.loaderContainer}>
         <StatusBar barStyle="light-content" backgroundColor="#1A1A1A" />
-        <ActivityIndicator size="large" color="#E2C300" />
+        <ActivityIndicator size="large" color="#21D393" />
       </View>
     );
   }
