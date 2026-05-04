@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import {
   View,
   Text,
@@ -8,10 +8,19 @@ import {
   StatusBar,
   ActivityIndicator,
   Keyboard,
+  Alert,
 } from 'react-native';
+import { useDispatch } from 'react-redux';
+import { useNavigation } from '@react-navigation/native';
+import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
+import apiClient from '../api/apiClient';
+import { setCredentials } from '../store/authSlice';
+import { LoginResponse, RootStackParamList } from '../types';
 import styles from './styles/LoginStyles';
+
+type LoginNavProp = NativeStackNavigationProp<RootStackParamList, 'Login'>;
 
 const LoginScreen = () => {
   const [email, setEmail] = useState('');
@@ -20,10 +29,49 @@ const LoginScreen = () => {
   const [loading, setLoading] = useState(false);
 
   const passwordRef = useRef<TextInput>(null);
+  const dispatch = useDispatch();
+  const navigation = useNavigation<LoginNavProp>();
 
-  const handleLogin = () => {
+  const handleLogin = async () => {
     Keyboard.dismiss();
-    // Will integrate API later
+
+    if (!email.trim() || !password.trim()) {
+      Alert.alert('Error', 'Please enter email and password');
+      return;
+    }
+
+    setLoading(true);
+    try {
+      const formData = new FormData();
+      formData.append('email', email.trim());
+      formData.append('password', password.trim());
+
+      const response = await apiClient.post<LoginResponse>('/login', formData, {
+        headers: {
+          'Content-Type': 'multipart/form-data',
+        },
+      });
+
+      if (response.data.success) {
+        dispatch(
+          setCredentials({
+            user: response.data.data.user,
+            token: response.data.data.token,
+          }),
+        );
+        navigation.reset({
+          index: 0,
+          routes: [{ name: 'Home' }],
+        });
+      } else {
+        Alert.alert('Error', response.data.message || 'Login failed');
+      }
+    } catch (error: any) {
+      const message = error?.response?.data?.message || 'Something went wrong';
+      Alert.alert('Error', message);
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
