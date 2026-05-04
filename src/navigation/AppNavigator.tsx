@@ -1,8 +1,12 @@
+import React, { useEffect, useState } from 'react';
+import { ActivityIndicator, View } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+import { useDispatch } from 'react-redux';
+import Icon from 'react-native-vector-icons/Feather';
 import { RootStackParamList } from '../types';
+import { setCredentials, getStoredAuth } from '../store/authSlice';
 import LoginScreen from '../screens/LoginScreen';
 import SearchScreen from '../screens/SearchScreen';
 import EventsScreen from '../screens/EventsScreen';
@@ -48,7 +52,7 @@ const HomeTabs = () => {
         component={SearchScreen}
         options={{
           tabBarIcon: ({ color, size }) => (
-            <Icon name="magnify" size={size} color={color} />
+            <Icon name="search" size={size} color={color} />
           ),
         }}
       />
@@ -57,7 +61,7 @@ const HomeTabs = () => {
         component={EventsScreen}
         options={{
           tabBarIcon: ({ color, size }) => (
-            <Icon name="calendar-month-outline" size={size} color={color} />
+            <Icon name="calendar" size={size} color={color} />
           ),
         }}
       />
@@ -66,7 +70,7 @@ const HomeTabs = () => {
         component={FavoritesScreen}
         options={{
           tabBarIcon: ({ color, size }) => (
-            <Icon name="heart-outline" size={size} color={color} />
+            <Icon name="heart" size={size} color={color} />
           ),
         }}
       />
@@ -75,7 +79,7 @@ const HomeTabs = () => {
         component={ProfileScreen}
         options={{
           tabBarIcon: ({ color, size }) => (
-            <Icon name="account-outline" size={size} color={color} />
+            <Icon name="user" size={size} color={color} />
           ),
         }}
       />
@@ -84,10 +88,42 @@ const HomeTabs = () => {
 };
 
 const AppNavigator = () => {
+  const dispatch = useDispatch();
+  const [loading, setLoading] = useState(true);
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+
+  useEffect(() => {
+    checkAuth();
+  }, []);
+
+  const checkAuth = async () => {
+    const stored = await getStoredAuth();
+    if (stored) {
+      dispatch(setCredentials({ user: stored.user, token: stored.token }));
+      setIsLoggedIn(true);
+    }
+    setLoading(false);
+  };
+
+  if (loading) {
+    return (
+      <View
+        style={{
+          flex: 1,
+          justifyContent: 'center',
+          alignItems: 'center',
+          backgroundColor: '#FFFFFF',
+        }}
+      >
+        <ActivityIndicator size="large" color="#21D393" />
+      </View>
+    );
+  }
+
   return (
     <NavigationContainer>
       <Stack.Navigator
-        initialRouteName="Login"
+        initialRouteName={isLoggedIn ? 'Home' : 'Login'}
         screenOptions={{ headerShown: false }}
       >
         <Stack.Screen name="Login" component={LoginScreen} />

@@ -1,18 +1,16 @@
-import { StyleSheet, Dimensions } from 'react-native';
-
-const { width, height } = Dimensions.get('window');
-const scale = (size: number) => (width / 375) * size;
-const verticalScale = (size: number) => (height / 812) * size;
+import { StyleSheet } from 'react-native';
+import { scale, verticalScale } from '../../utils/scaling';
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: '#F2F2F2',
   },
   headerContainer: {
+    backgroundColor: '#FFFFFF',
     paddingHorizontal: scale(20),
     paddingTop: verticalScale(16),
-    paddingBottom: verticalScale(12),
+    paddingBottom: verticalScale(16),
   },
   headerTitle: {
     fontSize: scale(28),
@@ -29,12 +27,14 @@ const styles = StyleSheet.create({
   },
   listContainer: {
     paddingHorizontal: scale(16),
+    paddingTop: verticalScale(12),
     paddingBottom: verticalScale(16),
   },
   loaderContainer: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
+    backgroundColor: '#F2F2F2',
   },
   emptyText: {
     fontSize: scale(14),

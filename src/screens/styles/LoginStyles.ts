@@ -1,8 +1,5 @@
-import { StyleSheet, Dimensions } from 'react-native';
-
-const { width, height } = Dimensions.get('window');
-const scale = (size: number) => (width / 375) * size;
-const verticalScale = (size: number) => (height / 812) * size;
+import { StyleSheet } from 'react-native';
+import { scale, verticalScale } from '../../utils/scaling';
 
 const styles = StyleSheet.create({
   container: {
@@ -79,7 +76,7 @@ const styles = StyleSheet.create({
     color: '#828282',
   },
   signInButton: {
-    backgroundColor: '#E2C300',
+    backgroundColor: '#21D393',
     borderRadius: scale(4),
     paddingVertical: verticalScale(10),
     alignItems: 'center',
@@ -88,11 +85,16 @@ const styles = StyleSheet.create({
     paddingHorizontal: scale(24),
     marginTop: verticalScale(8),
   },
+  signInLoadingContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: scale(8),
+  },
   signInButtonText: {
-    fontSize: scale(16),
+    fontSize: scale(12),
     fontFamily: 'Roboto',
     fontWeight: '500',
-    color: '#1F1F1F',
+    color: '#ffffff',
     textAlign: 'center',
   },
   signUpContainer: {

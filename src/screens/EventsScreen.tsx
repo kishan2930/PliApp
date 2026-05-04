@@ -7,15 +7,21 @@ import {
   StatusBar,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useSelector } from 'react-redux';
+import { useSelector, useDispatch } from 'react-redux';
 import { RootState } from '../store';
+import { toggleFavorite } from '../store/favoritesSlice';
 import apiClient from '../api/apiClient';
 import { Event, EventsResponse } from '../types';
+import EventCard from '../components/EventCard';
 import styles from './styles/EventsStyles';
 
 const EventsScreen = () => {
   const insets = useSafeAreaInsets();
+  const dispatch = useDispatch();
   const { user, token } = useSelector((state: RootState) => state.auth);
+  const favoriteItems = useSelector(
+    (state: RootState) => state.favorites.items,
+  );
   const [events, setEvents] = useState<Event[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -44,19 +50,25 @@ const EventsScreen = () => {
     }
   };
 
+  const handleToggleFavorite = (item: Event) => {
+    dispatch(toggleFavorite(item));
+  };
+
+  const isFavorite = (eventDateId: number) =>
+    favoriteItems.some(e => e.event_date_id === eventDateId);
+
   const renderItem = ({ item }: { item: Event }) => (
-    <View style={{ padding: 16, borderBottomWidth: 1, borderColor: '#eee' }}>
-      <Text style={{ fontWeight: '600' }}>{item.event_name}</Text>
-      <Text style={{ color: '#828282', marginTop: 4 }}>
-        {item.readable_from_date} - {item.city}, {item.country}
-      </Text>
-    </View>
+    <EventCard
+      item={item}
+      isFavorite={isFavorite(item.event_date_id)}
+      onToggleFavorite={() => handleToggleFavorite(item)}
+    />
   );
 
   if (loading) {
     return (
       <View style={styles.loaderContainer}>
-        <StatusBar barStyle="dark-content" backgroundColor="#FFFFFF" />
+        <StatusBar barStyle="light-content" backgroundColor="#1A1A1A" />
         <ActivityIndicator size="large" color="#E2C300" />
       </View>
     );
@@ -64,7 +76,7 @@ const EventsScreen = () => {
 
   return (
     <View style={[styles.container, { paddingTop: insets.top }]}>
-      <StatusBar barStyle="dark-content" backgroundColor="#FFFFFF" />
+      <StatusBar barStyle="light-content" backgroundColor="#1A1A1A" />
       <View style={styles.headerContainer}>
         <Text style={styles.headerTitle}>
           Hello {user?.usr_fname || 'User'}!

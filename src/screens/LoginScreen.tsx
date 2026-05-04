@@ -16,7 +16,7 @@ import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import apiClient from '../api/apiClient';
-import { setCredentials } from '../store/authSlice';
+import { setCredentials, saveAuth } from '../store/authSlice';
 import { LoginResponse, RootStackParamList } from '../types';
 import styles from './styles/LoginStyles';
 
@@ -53,12 +53,9 @@ const LoginScreen = () => {
       });
 
       if (response.data.success) {
-        dispatch(
-          setCredentials({
-            user: response.data.data.user,
-            token: response.data.data.token,
-          }),
-        );
+        const { user, token } = response.data.data;
+        dispatch(setCredentials({ user, token }));
+        await saveAuth(user, token);
         navigation.reset({
           index: 0,
           routes: [{ name: 'Home' }],
@@ -146,7 +143,10 @@ const LoginScreen = () => {
             disabled={loading}
           >
             {loading ? (
-              <ActivityIndicator color="#1F1F1F" size="small" />
+              <View style={styles.signInLoadingContainer}>
+                <ActivityIndicator color="#ffffff" size="small" />
+                <Text style={styles.signInButtonText}>Signing In...</Text>
+              </View>
             ) : (
               <Text style={styles.signInButtonText}>Sign In</Text>
             )}

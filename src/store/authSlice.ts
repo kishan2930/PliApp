@@ -1,4 +1,5 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { User } from '../types';
 
 interface AuthState {
@@ -29,9 +30,34 @@ const authSlice = createSlice({
       state.user = null;
       state.token = null;
       state.isLoggedIn = false;
+      AsyncStorage.removeItem('auth');
     },
   },
 });
+
+export const saveAuth = async (user: User, token: string) => {
+  try {
+    await AsyncStorage.setItem('auth', JSON.stringify({ user, token }));
+  } catch (error) {
+    console.log('Error saving auth:', error);
+  }
+};
+
+export const getStoredAuth = async (): Promise<{
+  user: User;
+  token: string;
+} | null> => {
+  try {
+    const data = await AsyncStorage.getItem('auth');
+    if (data) {
+      return JSON.parse(data);
+    }
+    return null;
+  } catch (error) {
+    console.log('Error reading auth:', error);
+    return null;
+  }
+};
 
 export const { setCredentials, logout } = authSlice.actions;
 export default authSlice.reducer;
