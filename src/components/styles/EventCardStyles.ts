@@ -1,20 +1,29 @@
-import { StyleSheet } from 'react-native';
+import { StyleSheet, Platform } from 'react-native';
 import { scale, verticalScale } from '../../utils/scaling';
 
 const styles = StyleSheet.create({
   card: {
     backgroundColor: '#FFFFFF',
-    borderRadius: scale(8),
-    borderWidth: 1.5,
-    borderColor: '#E5E5E5',
-    padding: scale(8),
-    marginBottom: verticalScale(10),
+    borderRadius: scale(16),
+    padding: scale(12),
+    marginBottom: verticalScale(12),
     flexDirection: 'row',
+    ...Platform.select({
+      ios: {
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 4 },
+        shadowOpacity: 0.08,
+        shadowRadius: 8,
+      },
+      android: {
+        elevation: 3,
+      },
+    }),
   },
   imageContainer: {
-    width: scale(80),
-    height: scale(80),
-    borderRadius: scale(4),
+    width: scale(90),
+    height: scale(90),
+    borderRadius: scale(12),
     overflow: 'hidden',
     backgroundColor: '#E0E0E0',
   },
@@ -24,7 +33,7 @@ const styles = StyleSheet.create({
   },
   contentContainer: {
     flex: 1,
-    marginLeft: scale(8),
+    marginLeft: scale(12),
     justifyContent: 'space-between',
   },
   topRow: {
@@ -34,25 +43,25 @@ const styles = StyleSheet.create({
   },
   titleContainer: {
     flex: 1,
-    marginRight: scale(4),
+    marginRight: scale(8),
   },
   eventName: {
     fontSize: scale(16),
-    fontWeight: '600',
+    fontWeight: '700',
     color: '#1B1A1F',
-    lineHeight: scale(19),
+    lineHeight: scale(22),
   },
   dateLocationRow: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
     alignItems: 'center',
-    marginTop: verticalScale(2),
+    marginTop: verticalScale(4),
+    gap: scale(6),
   },
   eventDate: {
-    fontSize: scale(12),
-    fontWeight: '500',
-    color: '#34A853',
-    opacity: 0.8,
+    fontSize: scale(11),
+    fontWeight: '600',
+    color: '#21D393',
+    opacity: 1,
   },
   locationText: {
     fontSize: scale(11),
@@ -60,11 +69,10 @@ const styles = StyleSheet.create({
     color: '#828282',
   },
   priceText: {
-    fontSize: scale(11),
-    fontWeight: '400',
-    color: '#828282',
-    opacity: 0.8,
-    marginTop: verticalScale(1),
+    fontSize: scale(13),
+    fontWeight: '600',
+    color: '#1B1A1F',
+    marginTop: verticalScale(4),
   },
   arrowIcon: {
     width: scale(14),
@@ -77,31 +85,35 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginTop: verticalScale(6),
+    marginTop: verticalScale(8),
   },
   tagsContainer: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     flex: 1,
-    gap: scale(5),
+    gap: scale(6),
   },
   tag: {
-    borderColor: '#E5E5E5',
-    borderRadius: scale(10),
+    borderRadius: scale(20),
     paddingHorizontal: scale(10),
-    paddingVertical: verticalScale(3),
-    backgroundColor: '#F2F2F2',
+    paddingVertical: verticalScale(4),
+    backgroundColor: '#F0FDF5',
+    borderWidth: 1,
+    borderColor: '#D1FADF',
   },
   tagText: {
     fontSize: scale(10),
-    fontWeight: '400',
-    color: '#000000',
+    fontWeight: '600',
+    color: '#21D393',
   },
   actionsContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: scale(8),
+    gap: scale(10),
     marginLeft: scale(8),
+  },
+  actionButton: {
+    padding: scale(6),
   },
 });
 

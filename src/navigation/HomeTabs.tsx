@@ -14,7 +14,7 @@ const HomeTabs = () => {
     <Tab.Navigator
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: '#4CAF50',
+        tabBarActiveTintColor: '#21D393',
         tabBarInactiveTintColor: '#828282',
         tabBarStyle: styles.tabBar,
         tabBarLabelStyle: styles.tabBarLabel,

@@ -71,14 +71,14 @@ const EventCard: React.FC<EventCardProps> = ({
             ))}
           </View>
           <View style={styles.actionsContainer}>
-            <TouchableOpacity>
-              <Icon name="upload" size={24} color="#828282" />
+            <TouchableOpacity style={styles.actionButton}>
+              <Icon name="share-2" size={20} color="#828282" />
             </TouchableOpacity>
-            <TouchableOpacity onPress={onToggleFavorite}>
+            <TouchableOpacity onPress={onToggleFavorite} style={styles.actionButton}>
               <MCIcon
                 name={isFavorite ? 'heart' : 'heart-outline'}
                 size={24}
-                color={isFavorite ? '#4CAF50' : '#828282'}
+                color={isFavorite ? '#EF4444' : '#828282'}
               />
             </TouchableOpacity>
           </View>

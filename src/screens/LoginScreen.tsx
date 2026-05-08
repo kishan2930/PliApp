@@ -73,7 +73,7 @@ const LoginScreen = () => {
 
   return (
     <View style={styles.container}>
-      <StatusBar barStyle="dark-content" backgroundColor="#E0E0E0" />
+      <StatusBar barStyle="light-content" backgroundColor="#0D1117" />
       <ScrollView
         contentContainerStyle={styles.scrollContent}
         keyboardShouldPersistTaps="handled"
@@ -81,10 +81,11 @@ const LoginScreen = () => {
       >
         {/* Hero Section */}
         <View style={styles.heroContainer}>
+          <View style={styles.heroCircle1} />
+          <View style={styles.heroCircle2} />
           <Text style={styles.heroTitle}>Pliē</Text>
-          <View style={styles.heroImagePlaceholder}>
-            <Icon name="image-outline" size={30} color="#888" />
-          </View>
+          <View style={styles.heroAccent} />
+          <Text style={styles.heroSubtitle}>Discover the best dance events</Text>
         </View>
 
         {/* Form Section */}
@@ -95,7 +96,7 @@ const LoginScreen = () => {
             <TextInput
               style={styles.input}
               placeholder="email@email.com"
-              placeholderTextColor="#999"
+              placeholderTextColor="#aaa"
               value={email}
               onChangeText={setEmail}
               keyboardType="email-address"
@@ -106,13 +107,13 @@ const LoginScreen = () => {
           </View>
 
           {/* Password Input */}
-          <Text style={styles.inputLabel}>Password</Text>
+          <Text style={[styles.inputLabel, { marginTop: 16 }]}>Password</Text>
           <View style={styles.inputWrapper}>
             <TextInput
               ref={passwordRef}
               style={styles.input}
               placeholder="Password"
-              placeholderTextColor="#999"
+              placeholderTextColor="#aaa"
               value={password}
               onChangeText={setPassword}
               secureTextEntry={!showPassword}
@@ -156,7 +157,7 @@ const LoginScreen = () => {
           <View style={styles.signUpContainer}>
             <Text style={styles.signUpText}>Not a member? </Text>
             <TouchableOpacity>
-              <Text style={styles.signUpLink}>Sign Up Here</Text>
+              <Text style={styles.signUpLink}>Sign Up</Text>
             </TouchableOpacity>
           </View>
 

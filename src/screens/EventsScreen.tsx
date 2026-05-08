@@ -8,6 +8,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useSelector, useDispatch } from 'react-redux';
+import Icon from 'react-native-vector-icons/Feather';
 import { RootState } from '../store';
 import { toggleFavorite } from '../store/favoritesSlice';
 import apiClient from '../api/apiClient';
@@ -70,16 +71,16 @@ const EventsScreen = () => {
   if (loading) {
     return (
       <View style={styles.loaderContainer}>
-        <StatusBar barStyle="light-content" backgroundColor="#1A1A1A" />
+        <StatusBar barStyle="dark-content" backgroundColor="#F8F9FA" />
         <ActivityIndicator size="large" color="#21D393" />
       </View>
     );
   }
 
   return (
-    <View style={[styles.container, { paddingTop: insets.top }]}>
-      <StatusBar barStyle="light-content" backgroundColor="#1A1A1A" />
-      <View style={styles.headerContainer}>
+    <View style={styles.container}>
+      <StatusBar barStyle="dark-content" backgroundColor="#FFFFFF" translucent={false} />
+      <View style={[styles.headerContainer, { paddingTop: insets.top + 16 }]}>
         <Text style={styles.headerTitle}>
           Hello {user?.usr_fname || 'User'}!
         </Text>
@@ -93,7 +94,15 @@ const EventsScreen = () => {
         renderItem={renderItem}
         contentContainerStyle={styles.listContainer}
         ListEmptyComponent={
-          <Text style={styles.emptyText}>No events found</Text>
+          <View style={styles.emptyContainer}>
+            <View style={styles.emptyIcon}>
+              <Icon name="calendar" size={28} color="#21D393" />
+            </View>
+            <Text style={styles.emptyText}>No events found</Text>
+            <Text style={styles.emptySubtext}>
+              Check back later for upcoming dance events near you.
+            </Text>
+          </View>
         }
       />
     </View>
